@@ -92,10 +92,10 @@ module.exports = (io) => {
 
       await booking.save();
 
-      io.emit(
-        "bookingAccepted",
-        booking
-      );
+      io.to(booking.userId).emit(
+    "bookingAccepted",
+    booking
+);
 
       res.json(booking);
 
@@ -133,12 +133,12 @@ module.exports = (io) => {
       await Booking.findByIdAndDelete(
         req.params.id
       );
-      io.emit(
-        "bookingRejected",
-        {
-          _id: req.params.id
-        }
-      );
+      io.to(booking.userId).emit(
+    "bookingRejected",
+    {
+        _id: req.params.id
+    }
+);
 
       res.json(booking);
 
@@ -186,10 +186,10 @@ module.exports = (io) => {
 
       await booking.save();
 
-      io.emit(
-        "workerArrived",
-        booking
-      );
+      io.to(booking.userId).emit(
+    "workerArrived",
+    booking
+);
 
       res.json(booking);
 
@@ -233,10 +233,10 @@ module.exports = (io) => {
 
       await booking.save();
 
-      io.emit(
-        "quoteSubmitted",
-        booking
-      );
+      io.to(booking.userId).emit(
+    "quoteSubmitted",
+    booking
+);
 
       res.json(booking);
 
@@ -284,10 +284,10 @@ module.exports = (io) => {
 
         await booking.save();
 
-        io.emit(
-          "quoteApproved",
-          booking
-        );
+        io.to(booking.workerId).emit(
+    "quoteApproved",
+    booking
+);
 
         res.json(booking);
 
@@ -334,10 +334,10 @@ module.exports = (io) => {
           req.params.id
         );
 
-        io.emit(
-          "quoteRejected",
-          booking
-        );
+        io.to(booking.workerId).emit(
+    "quoteRejected",
+    booking
+);
 
         res.json({
           success: true
@@ -388,10 +388,10 @@ module.exports = (io) => {
 
       await booking.save();
 
-      io.emit(
-        "workStarted",
-        booking
-      );
+      io.to(booking.userId).emit(
+    "workStarted",
+    booking
+);
 
       res.json(booking);
 
@@ -452,10 +452,10 @@ module.exports = (io) => {
 
 
 
-      io.emit(
-        "workCompleted",
-        booking
-      );
+      io.to(booking.userId).emit(
+    "workCompleted",
+    booking
+);
 
       res.json({
 
@@ -584,10 +584,15 @@ module.exports = (io) => {
 
         await booking.save();
 
-        io.emit(
-          "paymentDone",
-          booking
-        );
+        io.to(booking.workerId).emit(
+    "paymentDone",
+    booking
+);
+
+io.to(booking.userId).emit(
+    "paymentDone",
+    booking
+);
 
         res.json(booking);
 
@@ -692,10 +697,10 @@ module.exports = (io) => {
 
         await booking.save();
 
-        io.emit(
-          "paymentMethodSelected",
-          booking
-        );
+        io.to(booking.workerId).emit(
+    "paymentMethodSelected",
+    booking
+);
 
         res.json(booking);
 

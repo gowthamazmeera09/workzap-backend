@@ -4,7 +4,7 @@ const cors = require("cors");
 const http = require("http");
 const { Server } = require("socket.io");
 const authRoutes =
-require("./routes/authRoutes");
+  require("./routes/authRoutes");
 
 require("dotenv").config();
 
@@ -23,8 +23,8 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 app.use(
-"/api/auth",
-authRoutes
+  "/api/auth",
+  authRoutes
 );
 app.use(
   "/api/admin",
@@ -43,53 +43,62 @@ app.use((req, res, next) => {
 // SOCKET CONNECTION
 io.on("connection", (socket) => {
 
-  console.log(
-    "🟢 User connected:",
-    socket.id
-  );
+  console.log("🟢 Connected:", socket.id);
 
+  // ==========================
+  // USER ROOM
+  // ==========================
+  socket.on("joinUser", (userId) => {
+
+    socket.join(userId);
+
+    console.log(`👤 User joined room: ${userId}`);
+
+  });
+
+  // ==========================
   // WORKER ROOM
-  socket.on(
-    "joinWorker",
-    (workerId) => {
+  // ==========================
+  socket.on("joinWorker", (workerId) => {
 
-      socket.join(workerId);
+    socket.join(workerId);
 
-      console.log(
-        `👷 Worker joined room: ${workerId}`
-      );
+    console.log(`👷 Worker joined room: ${workerId}`);
 
-    }
-  );
+  });
 
-  // LIVE WORKER LOCATION
-  socket.on(
-    "workerLocationUpdate",
-    (data) => {
+  // ==========================
+  // LIVE LOCATION
+  // ==========================
+  socket.on("workerLocationUpdate", (data) => {
 
-      io.emit(
-        "workerLocationUpdated",
-        data
-      );
+    /**
+     * data should contain
+     *
+     * {
+     *    bookingId,
+     *    userId,
+     *    latitude,
+     *    longitude
+     * }
+     */
 
-    }
-  );
+    io.to(data.userId).emit(
+      "workerLocationUpdated",
+      data
+    );
+
+  });
 
   socket.onAny((event, ...args) => {
 
-    console.log(
-      "📡 Server received event:",
-      event,
-      args
-    );
+    console.log("📡", event, args);
 
   });
 
   socket.on("disconnect", () => {
 
-    console.log(
-      "🔴 User disconnected"
-    );
+    console.log("🔴 Disconnected:", socket.id);
 
   });
 
@@ -119,18 +128,18 @@ app.get("/", (req, res) => {
 mongoose.connect(
   process.env.MONGO_URI
 )
-.then(() => {
+  .then(() => {
 
-  console.log(
-    "MongoDB Connected"
-  );
+    console.log(
+      "MongoDB Connected"
+    );
 
-})
-.catch(err => {
+  })
+  .catch(err => {
 
-  console.log(err);
+    console.log(err);
 
-});
+  });
 
 const PORT = 5000;
 
