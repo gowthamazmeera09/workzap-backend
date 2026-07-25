@@ -2,45 +2,43 @@ const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
 
-  name: String,
+  name: {
+    type: String,
+    required: true,
+    trim: true
+  },
+
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true
+  },
 
   phone: {
-
     type: String,
-
-    unique: true
-
+    required: true,
+    unique: true,
+    trim: true
   },
 
-  password: {
-
-    type: String,
-
-    select: false
-
-  },
-
-  // NEW SINGLE ACCOUNT SYSTEM
-  isWorker: {
-
+  isEmailVerified: {
     type: Boolean,
-
     default: false
+  },
 
+  // Existing Worker Flag
+  isWorker: {
+    type: Boolean,
+    default: false
   },
 
   createdAt: {
-
     type: Date,
-
     default: Date.now
-
   }
 
 });
 
-module.exports =
-  mongoose.model(
-    "User",
-    userSchema
-  );
+module.exports = mongoose.model("User", userSchema);
