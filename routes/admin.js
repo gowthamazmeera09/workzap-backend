@@ -244,7 +244,7 @@ router.delete("/delete-account/:userId", async (req, res) => {
 
                 return res.status(400).json({
                     message:
-                        "You cannot delete your account because you have a job in progress. Please complete or cancel your current booking first."
+                        "Complete or cancel all active jobs before deleting your account."
                 });
 
             }
@@ -262,7 +262,7 @@ router.delete("/delete-account/:userId", async (req, res) => {
 
                 return res.status(400).json({
                     message:
-                        "Your withdrawal request is currently under review. Please wait until it has been processed before deleting your account."
+                        "Your withdrawal request is still pending. Please wait until it is processed."
                 });
 
             }
@@ -272,7 +272,7 @@ router.delete("/delete-account/:userId", async (req, res) => {
 
                 return res.status(400).json({
                     message:
-                        `You still have ₹${worker.walletBalance} in your wallet. Please withdraw it before deleting your account.`
+                        "Please withdraw your wallet balance before deleting your account."
                 });
 
             }
@@ -282,7 +282,7 @@ router.delete("/delete-account/:userId", async (req, res) => {
 
                 return res.status(400).json({
                     message:
-                        `You have ₹${Math.abs(worker.walletBalance)} due. Please clear your outstanding balance before deleting your account.`
+                        "Please clear your pending platform dues before deleting your account."
                 });
 
             }
@@ -313,6 +313,12 @@ router.delete("/delete-account/:userId", async (req, res) => {
 
         }
 
+        // ============================
+        // DELETE BOOKINGS CREATED BY USER
+        // ============================
+        await Booking.deleteMany({
+            userId: user._id
+        });
 
         // ============================
         // DELETE USER
@@ -325,8 +331,7 @@ router.delete("/delete-account/:userId", async (req, res) => {
 
             success: true,
 
-            message:
-                "Your account has been deleted successfully."
+            message: "Account deleted successfully."
 
         });
 
