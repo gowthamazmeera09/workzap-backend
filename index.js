@@ -127,7 +127,7 @@ app.get("/delete-account", (req, res) => {
 
       <p>
         Contact:
-        your@email.com
+        gowthamazmeera@gmail.com
       </p>
 
     </body>
