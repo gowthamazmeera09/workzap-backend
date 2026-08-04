@@ -71,6 +71,71 @@ app.get("/", (req, res) => {
   res.send("WorkZap API Running 🚀");
 });
 
+app.get("/delete-account", (req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Delete WorkZap Account</title>
+      <style>
+        body{
+          font-family: Arial, sans-serif;
+          max-width:700px;
+          margin:auto;
+          padding:40px;
+          line-height:1.6;
+        }
+        h1{
+          color:#1a73e8;
+        }
+      </style>
+    </head>
+    <body>
+
+      <h1>Delete Your WorkZap Account</h1>
+
+      <p>
+        WorkZap allows users to permanently delete their account and associated data.
+      </p>
+
+      <h2>How to delete your account</h2>
+
+      <ol>
+        <li>Open the WorkZap app.</li>
+        <li>Go to <b>Profile</b>.</li>
+        <li>Tap <b>Delete Account</b>.</li>
+        <li>Confirm the deletion.</li>
+      </ol>
+
+      <h2>Data deleted</h2>
+
+      <ul>
+        <li>User account</li>
+        <li>Profile information</li>
+        <li>Phone number</li>
+        <li>Profile picture</li>
+        <li>Uploaded work details</li>
+        <li>Messages</li>
+        <li>Location information</li>
+      </ul>
+
+      <p>
+        Data required by law may be retained for a limited period.
+      </p>
+
+      <h2>Need help?</h2>
+
+      <p>
+        Contact:
+        your@email.com
+      </p>
+
+    </body>
+    </html>
+  `);
+});
+
+
 // DEBUG (Remove after testing)
 console.log("MONGO_URI:", process.env.MONGO_URI ? "Loaded" : "Missing");
 console.log("EMAIL_USER:", process.env.EMAIL_USER);
