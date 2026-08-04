@@ -135,6 +135,97 @@ app.get("/delete-account", (req, res) => {
   `);
 });
 
+app.get("/privacy-policy", (req, res) => {
+  res.send(`
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WorkZap Privacy Policy</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:900px;
+    margin:auto;
+    padding:40px;
+    line-height:1.7;
+}
+h1{
+    color:#1976d2;
+}
+</style>
+</head>
+<body>
+
+<h1>WorkZap Privacy Policy</h1>
+
+<p>Last updated: August 2026</p>
+
+<p>
+WorkZap respects your privacy. This Privacy Policy explains what information
+we collect, how we use it, and how users can request deletion of their data.
+</p>
+
+<h2>Information We Collect</h2>
+
+<ul>
+<li>Name</li>
+<li>Email address</li>
+<li>Phone number</li>
+<li>User ID</li>
+<li>Profile photo</li>
+<li>Current location (used to connect users with nearby workers)</li>
+<li>Messages exchanged inside the app</li>
+<li>App activity required for bookings</li>
+</ul>
+
+<h2>How We Use Your Data</h2>
+
+<ul>
+<li>Create and manage your account</li>
+<li>Authenticate users</li>
+<li>Show nearby workers using location</li>
+<li>Enable chat between users and workers</li>
+<li>Provide booking services</li>
+<li>Improve app functionality</li>
+</ul>
+
+<h2>Data Sharing</h2>
+
+<p>
+WorkZap does not sell or share your personal information with third parties
+for advertising.
+</p>
+
+<h2>Data Security</h2>
+
+<p>
+All communication between the app and server is encrypted using HTTPS.
+</p>
+
+<h2>Delete Your Account</h2>
+
+<p>
+You can permanently delete your account by visiting:
+</p>
+
+<p>
+<a href="/delete-account">
+https://workzap-backend.onrender.com/delete-account
+</a>
+</p>
+
+<h2>Contact Us</h2>
+
+<p>
+Email: gowthamazmeera@gmail.com
+</p>
+
+</body>
+</html>
+`);
+});
+
 
 // DEBUG (Remove after testing)
 console.log("MONGO_URI:", process.env.MONGO_URI ? "Loaded" : "Missing");
