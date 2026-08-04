@@ -8,6 +8,17 @@ const sendEmail = require("../utils/sendEmail");
 
 const router = express.Router();
 
+// ========================================
+// PLAY STORE REVIEW ACCOUNT
+// ========================================
+
+const REVIEWER = {
+  name: "Play Store Reviewer",
+  email: "reviewer@gmail.com",
+  phone: "9999999999",
+  otp: "123456"
+};
+
 
 // ========================================
 // GENERATE OTP
@@ -368,6 +379,40 @@ router.post("/send-login-otp", async (req, res) => {
   try {
 
     const { email } = req.body;
+    // PLAY STORE REVIEWER
+if (email.toLowerCase() === REVIEWER.email) {
+
+    let user = await User.findOne({
+        email: REVIEWER.email
+    });
+
+    if (!user) {
+
+        user = await User.create({
+
+            name: REVIEWER.name,
+
+            email: REVIEWER.email,
+
+            phone: REVIEWER.phone,
+
+            isEmailVerified: true,
+
+            isWorker: false
+
+        });
+
+    }
+
+    return res.json({
+
+        success: true,
+
+        message: "OTP sent successfully"
+
+    });
+
+}
 
     // VALIDATION
     if (!email) {
@@ -477,6 +522,75 @@ router.post("/verify-login-otp", async (req, res) => {
       otp
 
     } = req.body;
+
+    // PLAY STORE REVIEW ACCOUNT
+
+if (
+    email.toLowerCase() === REVIEWER.email &&
+    otp === REVIEWER.otp
+) {
+
+    let user = await User.findOne({
+        email: REVIEWER.email
+    });
+
+    if (!user) {
+
+        user = await User.create({
+
+            name: REVIEWER.name,
+
+            email: REVIEWER.email,
+
+            phone: REVIEWER.phone,
+
+            isEmailVerified: true,
+
+            isWorker: false
+
+        });
+
+    }
+
+    const token = jwt.sign(
+
+        {
+            id: user._id
+        },
+
+        process.env.JWT_SECRET,
+
+        {
+            expiresIn: "30d"
+        }
+
+    );
+
+    return res.json({
+
+        success: true,
+
+        token,
+
+        user: {
+
+            _id: user._id,
+
+            name: user.name,
+
+            email: user.email,
+
+            phone: user.phone,
+
+            isWorker: user.isWorker,
+
+            isEmailVerified: true
+
+        }
+
+    });
+
+}
 
     // VALIDATION
     if (!email || !otp) {
