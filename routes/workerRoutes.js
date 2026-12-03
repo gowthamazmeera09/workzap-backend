@@ -35,7 +35,7 @@ router.get("/", async (req, res) => {
 
       });
 
-    console.log("WORKERS:", workers);
+   
 
     res.json(workers);
 
@@ -148,7 +148,7 @@ router.get("/nearby", async (req, res) => {
 
       });
 
-    console.log("Nearby Workers:", workers);
+    
 
     res.json(workers);
 

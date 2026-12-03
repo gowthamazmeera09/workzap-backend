@@ -9,6 +9,11 @@ module.exports = (io) => {
 
   const Worker =
     require("../models/Worker");
+  // SEND BOOKING UPDATE TO BOTH USER AND WORKER
+  const emitBookingUpdate = (event, booking) => {
+    io.to(String(booking.userId)).emit(event, booking);
+    io.to(String(booking.workerId)).emit(event, booking);
+  };
 
 
   // ===========================
@@ -93,9 +98,9 @@ module.exports = (io) => {
       await booking.save();
 
       io.to(booking.userId).emit(
-    "bookingAccepted",
-    booking
-);
+        "bookingAccepted",
+        booking
+      );
 
       res.json(booking);
 
@@ -134,11 +139,11 @@ module.exports = (io) => {
         req.params.id
       );
       io.to(booking.userId).emit(
-    "bookingRejected",
-    {
-        _id: req.params.id
-    }
-);
+        "bookingRejected",
+        {
+          _id: req.params.id
+        }
+      );
 
       res.json(booking);
 
@@ -187,9 +192,9 @@ module.exports = (io) => {
       await booking.save();
 
       io.to(booking.userId).emit(
-    "workerArrived",
-    booking
-);
+        "workerArrived",
+        booking
+      );
 
       res.json(booking);
 
@@ -233,10 +238,7 @@ module.exports = (io) => {
 
       await booking.save();
 
-      io.to(booking.userId).emit(
-    "quoteSubmitted",
-    booking
-);
+      emitBookingUpdate("quoteSubmitted", booking);
 
       res.json(booking);
 
@@ -284,10 +286,7 @@ module.exports = (io) => {
 
         await booking.save();
 
-        io.to(booking.workerId).emit(
-    "quoteApproved",
-    booking
-);
+        emitBookingUpdate("quoteApproved", booking);
 
         res.json(booking);
 
@@ -330,14 +329,10 @@ module.exports = (io) => {
 
         booking.status = "cancelled";
 
-        await Booking.findByIdAndDelete(
-          req.params.id
-        );
+        await booking.save();
 
-        io.to(booking.workerId).emit(
-    "quoteRejected",
-    booking
-);
+
+        emitBookingUpdate("quoteRejected", booking);
 
         res.json({
           success: true
@@ -389,9 +384,9 @@ module.exports = (io) => {
       await booking.save();
 
       io.to(booking.userId).emit(
-    "workStarted",
-    booking
-);
+        "workStarted",
+        booking
+      );
 
       res.json(booking);
 
@@ -453,9 +448,9 @@ module.exports = (io) => {
 
 
       io.to(booking.userId).emit(
-    "workCompleted",
-    booking
-);
+        "workCompleted",
+        booking
+      );
 
       res.json({
 
@@ -585,14 +580,14 @@ module.exports = (io) => {
         await booking.save();
 
         io.to(booking.workerId).emit(
-    "paymentDone",
-    booking
-);
+          "paymentDone",
+          booking
+        );
 
-io.to(booking.userId).emit(
-    "paymentDone",
-    booking
-);
+        io.to(booking.userId).emit(
+          "paymentDone",
+          booking
+        );
 
         res.json(booking);
 
@@ -698,9 +693,9 @@ io.to(booking.userId).emit(
         await booking.save();
 
         io.to(booking.workerId).emit(
-    "paymentMethodSelected",
-    booking
-);
+          "paymentMethodSelected",
+          booking
+        );
 
         res.json(booking);
 
@@ -716,54 +711,54 @@ io.to(booking.userId).emit(
   );
 
   // GET USER BOOKINGS
-router.get(
+  router.get(
 
-  "/user/:userId",
+    "/user/:userId",
 
-  async (req, res) => {
+    async (req, res) => {
 
-    try {
+      try {
 
-      const bookings =
-        await Booking.find({
+        const bookings =
+          await Booking.find({
 
-          userId:
-            req.params.userId,
+            userId:
+              req.params.userId,
 
-          status: {
+            status: {
 
-            $nin: [
+              $nin: [
 
-              "completed",
+                "completed",
 
-              "cancelled"
+                "cancelled"
 
-            ]
+              ]
 
-          }
+            }
 
-        }).sort({
+          }).sort({
 
-          createdAt: -1
+            createdAt: -1
+
+          });
+
+        res.json(bookings);
+
+      } catch (err) {
+
+        res.status(500).json({
+
+          message:
+            "Server Error"
 
         });
 
-      res.json(bookings);
-
-    } catch (err) {
-
-      res.status(500).json({
-
-        message:
-          "Server Error"
-
-      });
+      }
 
     }
 
-  }
-
-);
+  );
 
 
   return router;
